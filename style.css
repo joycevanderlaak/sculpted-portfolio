@@ -1,0 +1,329 @@
+/* ==========================================================
+   SCULPTED BY JL – stylesheet
+   ========================================================== */
+
+/* ---------- Kleuren & basisinstellingen (CSS-variabelen) ---------- */
+:root {
+  --alabaster: #F4F2EE;   /* achtergrond */
+  --espresso:  #3D322C;   /* tekst & knoppen */
+  --nude:      #D8C8BC;   /* lijnen & accenten */
+  --blush:     #EAD7DC;   /* zachte secties */
+  --mocha:     #6B4E42;   /* subtiele details */
+
+  --font-title:  'Cormorant Garamond', serif;
+  --font-accent: 'Arapey', serif;
+  --font-body:   'Montserrat', sans-serif;
+
+  --nav-h: 76px;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--nav-h); }
+
+body {
+  background: var(--alabaster);
+  color: var(--espresso);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.8;
+  letter-spacing: .02em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
+
+/* ---------- Herbruikbare typografie ---------- */
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: .35em;
+  text-transform: uppercase;
+  color: var(--mocha);
+  margin-bottom: 1.2rem;
+}
+
+.accent {                         /* luxe accentzinnen in Arapey italic */
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-size: 1.35rem;
+  color: var(--mocha);
+  line-height: 1.5;
+}
+
+.section__title {
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+/* ---------- Layout ---------- */
+.container { width: min(1180px, 88%); margin: 0 auto; }
+.container--narrow { width: min(760px, 88%); }
+
+.section { padding: clamp(5rem, 11vw, 9rem) 0; }
+.section--blush { background: var(--blush); }
+.section__head { text-align: center; margin-bottom: 3.5rem; }
+
+/* ---------- Knoppen ---------- */
+.btn {
+  display: inline-block;
+  padding: 1.05rem 2.6rem;
+  background: var(--espresso);
+  color: var(--alabaster);
+  border: 1px solid var(--espresso);
+  font-size: 11px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  transition: background .5s var(--ease), color .5s var(--ease), transform .5s var(--ease);
+}
+.btn:hover { background: transparent; color: var(--espresso); transform: translateY(-2px); }
+.btn--outline { background: transparent; color: var(--espresso); }
+.btn--outline:hover { background: var(--espresso); color: var(--alabaster); }
+
+.link {                            /* tekstlink met onderstreping-animatie */
+  position: relative;
+  font-size: 11px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+}
+.link::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 1px; background: var(--espresso);
+  transform-origin: right; transition: transform .5s var(--ease);
+}
+.link:hover::after { transform: scaleX(.3); }
+
+/* ---------- 1. Navigatie ---------- */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 clamp(1.5rem, 5vw, 4rem);
+  transition: background .5s var(--ease), box-shadow .5s var(--ease);
+}
+.nav.is-scrolled {                 /* wordt toegevoegd via script.js bij scrollen */
+  background: rgba(244, 242, 238, .94);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 1px 0 var(--nude);
+}
+.nav__logo {
+  font-family: var(--font-title);
+  font-size: 1.35rem;
+  letter-spacing: .3em;
+  font-weight: 500;
+}
+.nav__menu { display: flex; align-items: center; gap: 2.6rem; }
+.nav__menu a {
+  position: relative;
+  font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
+  padding: 4px 0;
+}
+.nav__menu a:not(.nav__cta)::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 1px; background: var(--espresso);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+.nav__menu a:not(.nav__cta):hover::after { transform: scaleX(1); }
+.nav__cta { border: 1px solid var(--espresso); padding: .6rem 1.4rem !important; transition: .4s var(--ease); }
+.nav__cta:hover { background: var(--espresso); color: var(--alabaster); }
+
+.nav__toggle { display: none; width: 32px; height: 32px; position: relative; }
+.nav__toggle span {
+  position: absolute; left: 4px; width: 24px; height: 1px;
+  background: var(--espresso); transition: transform .4s var(--ease), top .4s var(--ease);
+}
+.nav__toggle span:first-child { top: 11px; }
+.nav__toggle span:last-child  { top: 20px; }
+.nav__toggle.is-open span:first-child { top: 15px; transform: rotate(45deg); }
+.nav__toggle.is-open span:last-child  { top: 15px; transform: rotate(-45deg); }
+
+/* ---------- 2. Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex; align-items: center; justify-content: center;
+  text-align: center;
+  padding: calc(var(--nav-h) + 2rem) 1.5rem 4rem;
+  background:
+    radial-gradient(ellipse at 20% 20%, var(--blush) 0%, transparent 55%),
+    var(--alabaster);
+}
+.hero__inner { max-width: 880px; }
+.hero__title {
+  font-family: var(--font-title);
+  font-weight: 300;
+  font-size: clamp(2.8rem, 8vw, 6.2rem);
+  line-height: 1.05;
+  margin-bottom: 1.8rem;
+}
+.hero__sub { max-width: 540px; margin: 0 auto 3rem; }
+.hero__actions { display: flex; gap: 2.2rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+.hero__scroll { position: absolute; bottom: 2rem; left: 50%; width: 1px; height: 60px; background: var(--nude); overflow: hidden; }
+.hero__scroll span { display: block; width: 100%; height: 50%; background: var(--espresso); animation: scrollLine 2.2s var(--ease) infinite; }
+@keyframes scrollLine { from { transform: translateY(-100%); } to { transform: translateY(200%); } }
+
+/* ---------- 3. Galerij ---------- */
+.filters { display: flex; justify-content: center; gap: .6rem 2rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.filter {
+  font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+  padding: .4rem 0; position: relative; color: var(--mocha);
+  transition: color .4s var(--ease);
+}
+.filter::after {
+  content: ''; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+  background: var(--espresso); transform: scaleX(0); transition: transform .4s var(--ease);
+}
+.filter:hover, .filter.is-active { color: var(--espresso); }
+.filter.is-active::after { transform: scaleX(1); }
+
+.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.gallery__item {
+  position: relative; overflow: hidden; cursor: zoom-in;
+  aspect-ratio: 4 / 5;
+  background: var(--blush);          /* zachte kleur zolang er nog geen foto is */
+  transition: opacity .5s var(--ease), transform .5s var(--ease);
+}
+.gallery__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.gallery__item:hover img { transform: scale(1.05); }
+.gallery__item.is-hidden { display: none; }
+
+/* ---------- 4. Menukaart ---------- */
+.menu__group {
+  font-family: var(--font-title); font-weight: 400; font-size: 1.9rem;
+  margin: 3rem 0 .8rem; padding-bottom: .8rem; border-bottom: 1px solid var(--mocha);
+}
+.menu__group:first-child { margin-top: 0; }
+.menu__list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1.5rem;
+  padding: 1.2rem 0; border-bottom: 1px solid var(--nude);
+}
+.menu__name { display: block; font-weight: 400; letter-spacing: .08em; }
+.menu__desc { display: block; font-family: var(--font-accent); font-style: italic; font-size: 1.05rem; color: var(--mocha); }
+.menu__price { font-family: var(--font-title); font-size: 1.4rem; white-space: nowrap; }
+
+/* ---------- 5. Over mij ---------- */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 7vw, 6rem); align-items: center; }
+.about__image { aspect-ratio: 4 / 5; background: var(--blush); overflow: hidden; }
+.about__image img { width: 100%; height: 100%; object-fit: cover; }
+.about__text p + p { margin-top: 1.2rem; }
+.about__text .accent { margin-bottom: 1.5rem; }
+
+/* ---------- 6. FAQ accordion ---------- */
+.accordion__item { border-bottom: 1px solid var(--mocha); }
+.accordion__q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem;
+  padding: 1.6rem 0; text-align: left;
+  font-family: var(--font-title); font-size: 1.4rem; font-weight: 400;
+}
+.accordion__icon { position: relative; width: 14px; height: 14px; flex-shrink: 0; }
+.accordion__icon::before, .accordion__icon::after {
+  content: ''; position: absolute; background: var(--espresso); transition: transform .4s var(--ease);
+}
+.accordion__icon::before { top: 6.5px; left: 0; width: 14px; height: 1px; }
+.accordion__icon::after  { left: 6.5px; top: 0; width: 1px; height: 14px; }
+.accordion__q[aria-expanded="true"] .accordion__icon::after { transform: scaleY(0); }
+
+/* Vloeiend open/dicht via grid-rows animatie */
+.accordion__a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+.accordion__a > div { overflow: hidden; }
+.accordion__a p { padding-bottom: 1.6rem; max-width: 62ch; }
+.accordion__q[aria-expanded="true"] + .accordion__a { grid-template-rows: 1fr; }
+
+/* ---------- Reviews ---------- */
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+
+.review {
+  padding: 2.5rem 2rem;
+  background: var(--blush);          /* zachte roze kaart */
+  border-top: 1px solid var(--mocha);
+  text-align: center;
+}
+.review__stars { color: var(--mocha); letter-spacing: .3em; font-size: .9rem; margin-bottom: 1.4rem; }
+.review__text {
+  font-family: var(--font-accent);   /* Arapey italic voor een luxe quote-gevoel */
+  font-style: italic;
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin-bottom: 1.6rem;
+}
+.review__name { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--mocha); }
+
+/* Tablet en mobiel: kaarten onder elkaar */
+@media (max-width: 900px) {
+  .reviews { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+}
+
+/* ---------- 7. Contact ---------- */
+.contact { text-align: center; }
+.contact .accent { margin-bottom: 2.5rem; }
+.contact__actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- Footer ---------- */
+.footer { text-align: center; padding: 3.5rem 1.5rem; border-top: 1px solid var(--nude); font-size: 12px; color: var(--mocha); }
+.footer__logo { font-family: var(--font-title); font-size: 1.2rem; letter-spacing: .3em; color: var(--espresso); margin-bottom: .5rem; }
+
+/* ---------- Lightbox ---------- */
+.lightbox {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(61, 50, 44, .94);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; transition: opacity .4s var(--ease), visibility .4s;
+}
+.lightbox.is-open { opacity: 1; visibility: visible; }
+.lightbox__img { max-width: 88vw; max-height: 86vh; object-fit: contain; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.lightbox__close, .lightbox__nav { position: absolute; color: var(--alabaster); font-family: var(--font-title); transition: opacity .3s; opacity: .8; }
+.lightbox__close:hover, .lightbox__nav:hover { opacity: 1; }
+.lightbox__close { top: 1.2rem; right: 1.8rem; font-size: 3rem; line-height: 1; }
+.lightbox__nav { top: 50%; transform: translateY(-50%); font-size: 4rem; padding: 1rem; }
+.lightbox__prev { left: .8rem; }
+.lightbox__next { right: .8rem; }
+
+/* ---------- Scroll-animatie (fade-in) ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .gallery { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .about { grid-template-columns: 1fr; }
+  .about__image { max-width: 420px; }
+}
+
+@media (max-width: 768px) {
+  .nav__toggle { display: block; }
+  /* Mobiel menu: schermvullend paneel */
+  .nav__menu {
+    position: fixed; inset: 0; top: 0;
+    background: var(--alabaster);
+    flex-direction: column; justify-content: center; gap: 2rem;
+    opacity: 0; visibility: hidden; transition: opacity .5s var(--ease), visibility .5s;
+  }
+  .nav__menu.is-open { opacity: 1; visibility: visible; }
+  .nav__menu a { font-family: var(--font-title); font-size: 1.8rem; letter-spacing: .1em; text-transform: none; }
+  .nav__cta { font-size: 1.2rem !important; }
+  .nav__toggle { z-index: 101; }
+  .nav__logo { z-index: 101; }
+}
+
+@media (max-width: 520px) {
+  .gallery { gap: .6rem; }
+  .menu__list li { flex-direction: column; gap: .3rem; }
+  .accordion__q { font-size: 1.2rem; }
+  .lightbox__nav { font-size: 3rem; }
+}
+
+/* Respecteer gebruikers die minder beweging willen */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition-duration: .01s !important; }
+  .reveal { opacity: 1; transform: none; }
+}

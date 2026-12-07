@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCULPTED BY JL | BIAB & Hardgel Nagelstudio</title>
+  <meta name="description" content="SCULPTED BY JL – luxe BIAB & hardgel nagels. Gezond, natuurlijk en strak afgewerkt.">
+
+  <!-- Google Fonts: Cormorant Garamond (titels), Arapey italic (accenten), Montserrat (tekst) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Arapey:ital@1&family=Cormorant+Garamond:wght@300;400;500&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. NAVIGATIE (sticky, met hamburgermenu op mobiel) -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__logo">SCULPTED BY JL</a>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Menu openen" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="nav__menu" id="navMenu">
+      <a href="#portfolio">Portfolio</a>
+      <a href="#behandelingen">Behandelingen</a>
+      <a href="#over-mij">Over mij</a>
+          <a href="#reviews">Reviews</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="nav__cta">Afspraak</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- 2. HERO -->
+    <section class="hero" id="home">
+      <div class="hero__inner reveal">
+        <p class="eyebrow">BIAB &amp; Hardgel Studio</p>
+        <h1 class="hero__title">These nails don't do themselves, honey.</h1>
+        <p class="accent hero__sub">Driven by quality. Chosen by those who know the difference.</p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn">Plan je afspraak</a>
+          <a href="#portfolio" class="link">Bekijk portfolio</a>
+        </div>
+      </div>
+      <div class="hero__scroll" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- 3. PORTFOLIO GALERIJ -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Portfolio</p>
+          <h2 class="section__title">Geselecteerd werk</h2>
+        </div>
+
+        <!-- Filterknoppen: data-filter komt overeen met data-category van de foto's -->
+        <div class="filters reveal" role="group" aria-label="Filter portfolio">
+          <button class="filter is-active" data-filter="all">Alles</button>
+          <button class="filter" data-filter="biab">BIAB</button>
+          <button class="filter" data-filter="hardgel">Hardgel</button>
+          <button class="filter" data-filter="french">French</button>
+        </div>
+
+                     <div class="gallery" id="gallery">
+          <figure class="gallery__item reveal" data-category="hardgel">
+            <img src="images/Burgundy-red-hardgel.jpeg" alt="Burgundy rode hardgel nagels" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal" data-category="biab french">
+            <img src="images/Butteryellow-microfrenchtips-BIAB.JPG" alt="Botergele micro french tips in BIAB" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal" data-category="hardgel french">
+            <img src="images/Red-Frenchtips-hardgel.jpeg" alt="Rode french tips in hardgel" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal" data-category="hardgel">
+            <img src="images/Classic-softpink-Hardgel.jpeg" alt="Klassiek zachtroze hardgel nagels" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal" data-category="hardgel">
+            <img src="images/Starfish-Hardgel.jpeg" alt="Hardgel nagels met zeesterren nail art" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal" data-category="hardgel french">
+            <img src="images/White-frenchtips-hardgel.jpeg" alt="Witte french tips in hardgel" loading="lazy">
+          </figure>
+          <figure class="gallery__item reveal" data-category="hardgel">
+            <img src="images/Brown-Hardgel.jpeg" alt="Bruine hardgel nagels" loading="lazy">
+          </figure>
+        </div>
+    </section>
+
+    <!-- 4. BEHANDELINGEN & PRIJZEN (menukaart-stijl) -->
+    <section class="section section--blush" id="behandelingen">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <p class="eyebrow">Behandelingen</p>
+          <h2 class="section__title">Menukaart</h2>
+        </div>
+
+        <!-- Let op: prijzen zijn voorbeelden, pas ze aan naar jouw tarieven -->
+        <div class="menu reveal">
+          <h3 class="menu__group">BIAB</h3>
+          <ul class="menu__list">
+            <li><div><span class="menu__name">BIAB Natuurlijk</span><span class="menu__desc">Versteviging van je eigen nagel</span></div><span class="menu__price">€ 45</span></li>
+            <li><div><span class="menu__name">BIAB Verlenging</span><span class="menu__desc">Met tips of vormen</span></div><span class="menu__price">€ 60</span></li>
+            <li><div><span class="menu__name">BIAB Opvullen</span><span class="menu__desc">Onderhoud na 3–4 weken</span></div><span class="menu__price">€ 42</span></li>
+          </ul>
+
+          <h3 class="menu__group">Hardgel</h3>
+          <ul class="menu__list">
+            <li><div><span class="menu__name">Hardgel Set</span><span class="menu__desc">Nieuwe set, lengte en vorm naar wens</span></div><span class="menu__price">€ 65</span></li>
+            <li><div><span class="menu__name">Hardgel Opvullen</span><span class="menu__desc">Onderhoud na 3–4 weken</span></div><span class="menu__price">€ 48</span></li>
+          </ul>
+
+          <h3 class="menu__group">Extra's</h3>
+          <ul class="menu__list">
+            <li><div><span class="menu__name">French</span><span class="menu__desc">Klassiek of modern</span></div><span class="menu__price">+ € 8</span></li>
+            <li><div><span class="menu__name">Nail art</span><span class="menu__desc">Per nagel, naar ontwerp</span></div><span class="menu__price">vanaf € 3</span></li>
+            <li><div><span class="menu__name">Verwijderen</span><span class="menu__desc">Zorgvuldig en nagelvriendelijk</span></div><span class="menu__price">€ 15</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+        <!-- REVIEWS -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Reviews</p>
+          <h2 class="section__title">Woorden van klanten</h2>
+        </div>
+
+        <div class="reviews">
+          <blockquote class="review reveal">
+            <div class="review__stars" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review__text">Voorbeeldreview: mijn nagels zijn sterk, strak en zien er nog steeds natuurlijk uit. Beter dan ooit.</p>
+            <footer class="review__name">Voornaam K.</footer>
+          </blockquote>
+
+          <blockquote class="review reveal">
+            <div class="review__stars" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review__text">Voorbeeldreview: rustige sfeer, veel aandacht voor detail en een afwerking waar ik weken plezier van heb.</p>
+            <footer class="review__name">Voornaam M.</footer>
+          </blockquote>
+
+          <blockquote class="review reveal">
+            <div class="review__stars" aria-label="5 van 5 sterren">★★★★★</div>
+            <p class="review__text">Voorbeeldreview: eindelijk een nagelstudio die écht let op de gezondheid van mijn eigen nagels.</p>
+            <footer class="review__name">Voornaam S.</footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OVER MIJ -->
+    <section class="section" id="over-mij">
+      <div class="container about">
+        <div class="about__image reveal">
+<img src="images/Staleks-Setup.jpg" alt="Staleks cuticle oil en cuticle remover op de werkplek" loading="lazy">
+        </div>
+        <div class="about__text reveal">
+          <p class="eyebrow">Over mij</p>
+          <h2 class="section__title">Hi, ik ben Joyce.</h2>
+          <p class="accent">Gezonde nagels zijn de basis van alles.</p>
+          <p>Mijn passie is natuurlijke, gezonde nagels met een strakke, verzorgde uitstraling. Daarom begint elke behandeling met een zorgvuldige prep: nagelriemen netjes verzorgd, de nagel voorbereid en niets overhaast.</p>
+          <p>Met BIAB en hardgel werk ik naar een perfecte afwerking: strak, sterk en tot in de details verzorgd. Zodat je nagels er niet alleen prachtig uitzien, maar ook gezond blijven.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ (accordion) -->
+    <section class="section section--blush" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section__title">Veelgestelde vragen</h2>
+        </div>
+
+        <div class="accordion reveal">
+          <div class="accordion__item">
+            <button class="accordion__q" aria-expanded="false">Wat is het verschil tussen BIAB en hardgel?<span class="accordion__icon"></span></button>
+            <div class="accordion__a"><div><p>BIAB (Builder In A Bottle) is flexibel en ideaal voor het versterken van je eigen nagel. Hardgel is steviger en vooral geschikt voor verlenging en extra sterkte.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__q" aria-expanded="false">Hoe lang gaat een set mee?<span class="accordion__icon"></span></button>
+            <div class="accordion__a"><div><p>Gemiddeld 3 tot 4 weken, afhankelijk van je nagelgroei en dagelijkse bezigheden. Daarna plan je een opvulbeurt.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__q" aria-expanded="false">Is het slecht voor mijn eigen nagels?<span class="accordion__icon"></span></button>
+            <div class="accordion__a"><div><p>Niet als het vakkundig wordt aangebracht en verwijderd. Ik werk met een nagelvriendelijke prep en verwijder altijd zorgvuldig, zonder te beschadigen.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__q" aria-expanded="false">Kan ik mijn oude gel bij jou laten verwijderen?<span class="accordion__icon"></span></button>
+            <div class="accordion__a"><div><p>Ja, dat kan. Geef het door bij het maken van je afspraak, dan plan ik hier voldoende tijd voor in.</p></div></div>
+          </div>
+          <div class="accordion__item">
+            <button class="accordion__q" aria-expanded="false">Hoe maak ik een afspraak?<span class="accordion__icon"></span></button>
+            <div class="accordion__a"><div><p>Stuur me een berichtje via Instagram of WhatsApp. Ik reageer zo snel mogelijk.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT / AFSPRAAK -->
+    <section class="section contact" id="contact">
+      <div class="container container--narrow contact__inner reveal">
+        <p class="eyebrow">Afspraak</p>
+        <h2 class="section__title">Klaar voor jouw set?</h2>
+        <p class="accent">Stuur me een berichtje en we plannen jouw moment.</p>
+        <div class="contact__actions">
+          <!-- Vervang JOUWNAAM en het telefoonnummer (zonder + of 0 vooraan, bijv. 316XXXXXXXX) -->
+          <a href="https://ig.me/m/JOUWNAAM" class="btn" target="_blank" rel="noopener">Instagram DM</a>
+          <a href="https://wa.me/316XXXXXXXX" class="btn btn--outline" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer__logo">SCULPTED BY JL</p>
+    <p>© <span id="year"></span> SCULPTED BY JL. Alle rechten voorbehouden.</p>
+  </footer>
+
+  <!-- LIGHTBOX (pop-up voor foto's) -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lbClose" aria-label="Sluiten">&times;</button>
+    <button class="lightbox__nav lightbox__prev" id="lbPrev" aria-label="Vorige">&#8249;</button>
+    <img class="lightbox__img" id="lbImg" src="" alt="">
+    <button class="lightbox__nav lightbox__next" id="lbNext" aria-label="Volgende">&#8250;</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
